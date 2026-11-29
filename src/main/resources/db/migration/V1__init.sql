@@ -18,7 +18,7 @@ CREATE TABLE products (
                           name         varchar(200) NOT NULL,
                           description  text,
                           price        bigint       NOT NULL CHECK (price >= 0),
-                          currency     char(3)      NOT NULL DEFAULT 'IDR',
+                          currency     varchar(3)   NOT NULL DEFAULT 'IDR',
                           status       varchar(20)  NOT NULL DEFAULT 'ACTIVE' CHECK (status IN ('ACTIVE', 'INACTIVE')),
                           category_id  bigint REFERENCES categories(id),
                           created_at   timestamptz  NOT NULL DEFAULT now(),
